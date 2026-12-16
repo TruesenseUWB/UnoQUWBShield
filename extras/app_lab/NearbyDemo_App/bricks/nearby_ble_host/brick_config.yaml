@@ -1,0 +1,4 @@
+id: local:nearby_ble_host
+name: Nearby BLE Host
+description: Host BlueZ BLE GATT server for the Nearby Interaction demo.
+category: connectivity

@@ -1,0 +1,7 @@
+name: UWB Nearby Demo
+description: UNO Q UWB Shield Nearby Interaction demo with App Lab proxy and BLE host brick.
+ports:
+  - 8765
+bricks:
+  - local:nearby_ble_host
+icon: 📡

@@ -1,0 +1,22 @@
+services:
+  board-net-identity:
+    build:
+      context: ../..
+      dockerfile: bricks/board_net_identity/Dockerfile
+    restart: unless-stopped
+    user: "0:0"
+    network_mode: host
+    privileged: true
+    volumes:
+      - /sys:/sys:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      PYTHONUNBUFFERED: "1"
+      MQTT_HOST: truesensertls.local
+      MQTT_PORT: "1883"
+      IDENTITY_PROXY_URL: http://127.0.0.1:8765
+    command:
+      - python3
+      - /app/board_net_identity.py
+      - --proxy-url
+      - http://127.0.0.1:8765

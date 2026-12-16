@@ -1,0 +1,7 @@
+name: Truesense RTLS Dashboard
+description: Runs the Truesense RTLS Engine, receives UWB anchor packets, calculates tag positions, and serves the Truesense RTLS Dashboard.
+ports:
+- 80
+bricks:
+- local:mqtt_broker: {}
+icon: 📍

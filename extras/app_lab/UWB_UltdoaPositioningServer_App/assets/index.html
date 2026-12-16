@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Truesense RTLS Dashboard</title>
+  <meta name="application-name" content="Truesense RTLS Dashboard">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="brand-header" aria-label="Product and connection status">
+    <div class="brand-header-inner">
+      <div class="brand-lockup">
+        <div class="brand-logos">
+          <a class="brand-link arduino-partner" href="https://www.arduino.cc/" target="_blank" rel="noopener noreferrer" aria-label="Open Arduino website">
+            <img class="arduino-logo" src="brand/arduino-logo.svg" alt="Arduino">
+          </a>
+          <a class="brand-link truesense-link" href="https://www.truesense.it/en/" target="_blank" rel="noopener noreferrer" aria-label="Open Truesense website">
+            <img class="truesense-logo" src="brand/logo-truesense-white-gradient.png" alt="Truesense">
+          </a>
+        </div>
+        <h1>Truesense RTLS Dashboard</h1>
+      </div>
+      <div class="connection"><span id="indicator"></span><strong id="connection-state">Connecting</strong></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card overview">
+      <div><span class="label">MQTT input</span><strong id="mqtt-input-state">—</strong><small id="input-counts">—</small></div>
+      <div><span class="label">Mode</span><strong id="mode-summary">—</strong></div>
+      <div><span class="label">Anchors</span><strong id="anchor-summary">—</strong></div>
+      <div><span class="label">MQTT output</span><strong id="mqtt-summary">—</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div><p class="eyebrow">Live</p><h2>Live Room Map</h2></div>
+        <div class="map-controls"><span id="map-summary">0 anchors · 0 tags</span><select id="position-stream"><option value="raw">Raw</option><option value="smooth">Smooth</option></select></div>
+      </div>
+      <div class="map-shell">
+        <svg id="position-map" viewBox="0 0 800 480" role="img" aria-label="Live anchor and tag position map">
+          <rect id="map-floor" class="map-floor"></rect>
+          <g id="map-grid"></g>
+          <g id="map-anchors"></g>
+          <g id="map-tags"></g>
+        </svg>
+      </div>
+      <div class="map-legend"><span><i class="legend-dot active"></i>Active anchor</span><span><i class="legend-dot idle"></i>Idle anchor</span><span><i class="legend-dot down"></i>Down anchor</span><span><i class="legend-tag"></i>Tag</span><span>Grid: 1 metre</span></div>
+      <div id="empty-live">Anchors are shown. Waiting for localization data.</div>
+      <div class="table-wrap positions-wrap"><table id="positions-table" hidden><thead><tr><th>Tag</th><th>X</th><th>Y</th><th>Z</th><th>Last localized</th><th>Visibility</th></tr></thead><tbody id="positions"></tbody></table></div>
+      <div class="actions maintenance-actions live-maintenance-actions">
+        <p id="live-message" class="inline-message" role="status"></p>
+        <button id="clear-positions" class="secondary">Clear saved tags</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div><p class="eyebrow">Configuration</p><h2>Anchor positions</h2></div>
+        <div class="actions config-actions"><p id="message" class="inline-message" role="status"></p><button id="add-anchor" class="secondary">Add anchor</button><button id="save">Save changes</button></div>
+      </div>
+
+      <div class="settings">
+        <label>Localization mode
+          <select id="dimension"><option value="2">2D</option><option value="2.5">2.5D</option><option value="3">3D</option></select>
+        </label>
+        <label class="z-bound" hidden>Min Z (m)<input id="z-min" type="number" step="any"></label>
+        <label class="z-bound" hidden>Max Z (m)<input id="z-max" type="number" step="any"></label>
+        <label class="check"><input id="smoothing" type="checkbox"> Smooth positions</label>
+        <label class="check output-stream"><input id="mqtt-raw" type="checkbox"> Publish raw to localizations/raw</label>
+        <label class="check output-stream"><input id="mqtt-smooth" type="checkbox"> Publish smooth to localizations/smooth</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Status</th><th>Anchor ID</th><th>X (m)</th><th>Y (m)</th><th>Z (m)</th><th></th></tr></thead>
+          <tbody id="anchors"></tbody>
+        </table>
+      </div>
+      <div id="unconfigured-panel" hidden>
+        <p class="label">Detected but not configured</p>
+        <div id="unconfigured-anchors" class="detected-list"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <template id="anchor-row">
+    <tr>
+      <td><span class="anchor-status down">down</span></td>
+      <td><input class="anchor-id" maxlength="16" pattern="[0-9a-fA-F]+"></td>
+      <td><input class="anchor-x" type="number" step="any"></td>
+      <td><input class="anchor-y" type="number" step="any"></td>
+      <td><input class="anchor-z" type="number" step="any"></td>
+      <td><button class="remove secondary" title="Remove anchor">Remove</button></td>
+    </tr>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+id: local:mqtt_broker
+name: MQTT Broker
+description: Local Mosquitto broker for UWB anchors and optional localization output.
+category: connectivity

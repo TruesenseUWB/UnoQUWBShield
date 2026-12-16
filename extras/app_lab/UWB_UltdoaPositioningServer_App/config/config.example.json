@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dimension": 2,
+  "anchors": [
+    {"id": "000000000001", "x": 7.23, "y": 0.48, "z": 1.86},
+    {"id": "000000000002", "x": 0.08, "y": 4.69, "z": 1.86},
+    {"id": "000000000003", "x": 0.08, "y": 0.54, "z": 1.89},
+    {"id": "000000000004", "x": 7.23, "y": 5.42, "z": 1.86}
+  ],
+  "tag_rate_hz": 2,
+  "smoothing_enabled": true,
+  "status": {
+    "uwb_fresh_seconds": 3,
+    "keepalive_fresh_seconds": 15
+  },
+  "mqtt_output": {
+    "enabled": false,
+    "streams": ["raw"],
+    "raw_topic": "localizations/raw",
+    "smooth_topic": "localizations/smooth"
+  }
+}

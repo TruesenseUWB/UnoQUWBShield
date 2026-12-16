@@ -1,0 +1,25 @@
+#include "SPI.h"
+
+extern "C" void SPI1_begin() {
+  SPI.begin();
+}
+extern "C" void SPI1_beginTransaction() {
+  SPI.beginTransaction(SPISettings(4000000, MSBFIRST,SPI_MODE0));
+}
+extern "C" void SPI1_end() {
+  SPI.end();
+}
+extern "C" int SPI1_endTransaction() {
+  SPI.endTransaction();
+}
+extern "C" int SPI1_transfer(uint8_t data) {
+  return SPI.transfer(data);
+}
+extern "C" void SPI1_transfer_buf(uint8_t* data, size_t len) {
+    SPI.transfer(data, len);
+}
+
+extern "C" int uwb_digitalPinToInterrupt(int pin)
+{
+	return digitalPinToInterrupt(pin);
+}

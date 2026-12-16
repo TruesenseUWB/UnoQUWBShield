@@ -1,0 +1,7 @@
+.vscode/
+.codex
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db

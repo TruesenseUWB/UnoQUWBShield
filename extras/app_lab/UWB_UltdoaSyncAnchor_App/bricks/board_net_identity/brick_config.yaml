@@ -1,0 +1,4 @@
+id: local:board_net_identity
+name: Board Network Identity
+description: Host-side network identity helper for real UNO Q IP and MAC address.
+category: connectivity

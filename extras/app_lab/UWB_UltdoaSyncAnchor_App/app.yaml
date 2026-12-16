@@ -1,0 +1,7 @@
+name: UWB UL-TDoA Sync Anchor
+description: UNO Q UWB Shield UL-TDoA sync anchor with MQTT RouterBridge publishing from the Linux side.
+ports:
+- 8765
+bricks:
+- local:board_net_identity: {}
+icon: 🕒

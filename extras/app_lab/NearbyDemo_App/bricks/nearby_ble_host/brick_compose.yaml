@@ -1,0 +1,23 @@
+services:
+  nearby-ble-host:
+    build:
+      context: ../..
+      dockerfile: bricks/nearby_ble_host/Dockerfile
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - /var/run/dbus:/var/run/dbus
+      - /run/dbus:/run/dbus
+      - /sys:/sys:ro
+    environment:
+      DBUS_SYSTEM_BUS_ADDRESS: unix:path=/var/run/dbus/system_bus_socket
+      PYTHONUNBUFFERED: "1"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command:
+      - python3
+      - /app/nearby_ble_host.py
+      - --proxy-url
+      - http://127.0.0.1:8765

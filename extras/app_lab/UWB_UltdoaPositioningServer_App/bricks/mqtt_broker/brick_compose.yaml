@@ -1,0 +1,24 @@
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    volumes:
+      - mqtt_data:/mosquitto/data
+    ports:
+      - "1883:1883"
+    command:
+      - /bin/sh
+      - -c
+      - |
+        cat > /tmp/mosquitto.conf <<'EOF'
+        allow_anonymous true
+        persistence true
+        persistence_location /mosquitto/data/
+        autosave_interval 30
+        listener 1883 0.0.0.0
+        protocol mqtt
+        EOF
+        exec mosquitto -c /tmp/mosquitto.conf
+
+volumes:
+  mqtt_data:
