@@ -30,6 +30,12 @@ For a comprehensive introduction to UWB technology and how to use this library, 
 
 Most examples need a second UWB device as counterpart: either another UNO Q with the UWB Shield, or an [Arduino Stella](https://docs.arduino.cc/hardware/stella) running the [StellaUWB](https://github.com/Truesense-it/StellaUWB) library.
 
+## 3D-printable enclosure
+
+An optional prototype enclosure and adjustable support for Arduino UNO Q with a Truesense DCU150 shield are available in [UnoQUWBShield-Enclosure](https://github.com/TruesenseUWB/UnoQUWBShield-Enclosure).
+
+The enclosure designs are governed by their own prototype license, not the MIT license of this software repository.
+
 ## Installation
 
 ### Arduino IDE
